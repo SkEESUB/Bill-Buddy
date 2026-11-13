@@ -205,7 +205,7 @@ export function BillDetailsModal({
               type="button"
               disabled={working}
               onClick={() => onPay(occurrence)}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:brightness-105 active:scale-[0.97] transition-transform duration-120 ease-out cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {working ? (
                 <>

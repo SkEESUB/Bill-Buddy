@@ -18,11 +18,9 @@ describe("Phase 2: Premium Bill Card Animations", () => {
     expect(stylesSrc).toContain(".bill-card-premium.status-due-soon");
   });
 
-  it("applies gentle idle floating animation to active bills", () => {
-    expect(cardSrc).toContain("bill-card-floating");
-    expect(cardSrc).toContain("animationDelay: floatDelay");
-    expect(stylesSrc).toContain("@keyframes bill-card-float");
-    expect(stylesSrc).toContain(".bill-card-premium.bill-card-floating");
+  it("keeps cards stable without continuous idle floating animations", () => {
+    expect(cardSrc).not.toContain("bill-card-floating");
+    expect(cardSrc).not.toContain("animationDelay: floatDelay");
   });
 
   it("defines gentle neon edge highlights and ambient shadows", () => {
@@ -33,14 +31,14 @@ describe("Phase 2: Premium Bill Card Animations", () => {
     expect(stylesSrc).toContain("box-shadow");
   });
 
-  it("pauses floating on hover/focus and lifts the card", () => {
+  it("elevates the card on fine pointer hover/focus", () => {
     expect(stylesSrc).toContain(".bill-card-premium:hover");
-    expect(stylesSrc).toContain("animation-play-state: paused");
+    expect(stylesSrc).toContain("transform: translateY(-2px)");
   });
 
   it("provides tactile active press feedback", () => {
     expect(stylesSrc).toContain(".bill-card-premium:active");
-    expect(stylesSrc).toContain("transform: scale(0.985)");
+    expect(stylesSrc).toContain("transform: scale(0.975)");
   });
 
   it("strictly honors prefers-reduced-motion and reduce-motion class", () => {

@@ -737,16 +737,6 @@
    * Premium Bill Card Micro-Interactions & Animations                *
    * ---------------------------------------------------------------- */
 
-  @keyframes bill-card-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-2.5px);
-    }
-  }
-
   /* Subtle floating motion for mascot illustrations and prominent decorative icons */
   @keyframes gentle-float {
     0%,
@@ -760,7 +750,6 @@
 
   .animate-gentle-float {
     animation: gentle-float 4.2s ease-in-out infinite;
-    will-change: transform;
   }
 
   .bill-card-premium {
@@ -930,18 +919,8 @@
   }
 
   /* ---------------------------------------------------------------- *
-   * Premium Floating 3D Spends Cards
+   * Premium Stable 3D Spends Cards
    * ---------------------------------------------------------------- */
-
-  @keyframes spend-card-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-2px);
-    }
-  }
 
   .spend-card-premium {
     position: relative;
@@ -1038,15 +1017,12 @@
   /* Full accessibility respect for reduced motion */
   @media (prefers-reduced-motion: reduce) {
     .bill-card-premium,
-    .bill-card-premium.bill-card-floating,
     .bill-card-premium:hover,
     .bill-card-premium:active,
     .spend-card-premium,
-    .spend-card-premium.spend-card-floating,
     .spend-card-premium:hover,
     .spend-card-premium:active,
     .spends-summary-card-premium,
-    .spends-summary-card-premium.spends-summary-card-floating,
     .spends-summary-card-premium:hover,
     .animate-gentle-float {
       animation: none !important;
@@ -1058,15 +1034,12 @@
   }
 
   .reduce-motion .bill-card-premium,
-  .reduce-motion .bill-card-premium.bill-card-floating,
   .reduce-motion .bill-card-premium:hover,
   .reduce-motion .bill-card-premium:active,
   .reduce-motion .spend-card-premium,
-  .reduce-motion .spend-card-premium.spend-card-floating,
   .reduce-motion .spend-card-premium:hover,
   .reduce-motion .spend-card-premium:active,
   .reduce-motion .spends-summary-card-premium,
-  .reduce-motion .spends-summary-card-premium.spends-summary-card-floating,
   .reduce-motion .spends-summary-card-premium:hover,
   .reduce-motion .animate-gentle-float {
     animation: none !important;
@@ -1369,7 +1342,6 @@
     transition-duration: 0.01ms !important;
   }
   .spends-summary-card-premium,
-  .spends-summary-card-premium.spends-summary-card-floating,
   .spends-summary-card-premium:hover,
   .amount-smooth-count {
     animation: none !important;
@@ -1388,7 +1360,6 @@
 }
 
 .reduce-motion .spends-summary-card-premium,
-.reduce-motion .spends-summary-card-premium.spends-summary-card-floating,
 .reduce-motion .spends-summary-card-premium:hover,
 .reduce-motion .amount-smooth-count {
   animation: none !important;

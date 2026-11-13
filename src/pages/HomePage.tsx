@@ -247,7 +247,7 @@ export function HomePage() {
             <img
               src="/billbuddy-icon.png"
               alt="BillBuddy"
-              className="h-full w-full object-contain animate-gentle-float"
+              className="h-full w-full object-contain"
             />
           </div>
           <div>

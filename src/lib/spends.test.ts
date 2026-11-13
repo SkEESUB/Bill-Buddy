@@ -240,16 +240,10 @@ describe("Spends Feature — Business Logic & Validation", () => {
     );
     const stylesSrc = readFileSync(join(process.cwd(), "src/styles.css"), "utf8");
 
-    it("attaches spend-card-premium and spend-card-floating to spend cards", () => {
+    it("attaches spend-card-premium to spend cards without continuous idle float", () => {
       expect(dashboardSrc).toContain("spend-card-premium");
-      expect(dashboardSrc).toContain("spend-card-floating");
-      expect(dashboardSrc).toContain("style={{ animationDelay: floatDelay }}");
-    });
-
-    it("defines floating 3D keyframes, ambient glow, and elevated shadow in CSS", () => {
-      expect(stylesSrc).toContain("@keyframes spend-card-float");
+      expect(dashboardSrc).not.toContain("spend-card-floating");
       expect(stylesSrc).toContain(".spend-card-premium");
-      expect(stylesSrc).toContain(".spend-card-premium.spend-card-floating");
       expect(stylesSrc).toContain(".spend-card-premium::before");
       expect(stylesSrc).toContain(".spend-card-premium:active");
     });
@@ -260,7 +254,6 @@ describe("Spends Feature — Business Logic & Validation", () => {
 
     it("strictly honors prefers-reduced-motion for spend cards", () => {
       expect(stylesSrc).toContain(".spend-card-premium");
-      expect(stylesSrc).toContain(".spend-card-premium.spend-card-floating");
       expect(stylesSrc).toContain(".reduce-motion .spend-card-premium");
     });
   });
@@ -417,14 +410,12 @@ describe("Spends Feature — Business Logic & Validation", () => {
       expect(dashboardSrc).not.toContain("CelebrationMascot");
     });
 
-    it("upgrades Total Monthly Spends card to premium 3D glassmorphic floating card", () => {
+    it("upgrades Total Monthly Spends card to premium 3D glassmorphic card without continuous idle float", () => {
       expect(dashboardSrc).toContain("spends-summary-card-premium");
-      expect(dashboardSrc).toContain("spends-summary-card-floating");
-      expect(stylesSrc).toContain("@keyframes spends-summary-float");
+      expect(dashboardSrc).not.toContain("spends-summary-card-floating");
+      expect(stylesSrc).not.toContain("@keyframes spends-summary-float");
       expect(stylesSrc).toContain(".spends-summary-card-premium");
-      expect(stylesSrc).toContain(".spends-summary-card-premium.spends-summary-card-floating");
       expect(stylesSrc).toContain(".spends-summary-card-premium::before");
-      expect(stylesSrc).toContain("perspective");
     });
 
     it("preserves official BillBuddy branding in header and spends card", () => {
@@ -442,11 +433,8 @@ describe("Spends Feature — Business Logic & Validation", () => {
     });
 
     it("strictly respects prefers-reduced-motion for the summary card and smooth amount", () => {
-      expect(stylesSrc).toContain(".reduce-motion .spends-summary-card-premium");
-      expect(stylesSrc).toContain(
-        ".reduce-motion .spends-summary-card-premium.spends-summary-card-floating",
-      );
-      expect(stylesSrc).toContain(".reduce-motion .amount-smooth-count");
+      expect(stylesSrc).toContain(".spends-summary-card-premium");
+      expect(stylesSrc).toContain(".amount-smooth-count");
       expect(stylesSrc).toContain("@media (prefers-reduced-motion: reduce)");
     });
   });

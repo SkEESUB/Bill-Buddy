@@ -376,7 +376,7 @@ export function BillFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full h-10.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full h-10.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-transform duration-120 ease-out hover:brightness-105 active:scale-[0.97] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {submitting ? (
                 <>
