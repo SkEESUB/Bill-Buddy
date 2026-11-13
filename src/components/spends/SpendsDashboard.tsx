@@ -257,8 +257,8 @@ export function SpendsDashboard({
       {/* 3.2 TOTAL MONTHLY SPENDS SUMMARY CARD                                */}
       {/* ==================================================================== */}
       <div
-        className={`spends-summary-card-premium rounded-3xl p-5 relative overflow-hidden transition-all duration-300 ${
-          isAnimatingCoins ? "money-received-pulse" : "spends-summary-card-floating"
+        className={`spends-summary-card-premium rounded-3xl p-5 relative overflow-hidden ${
+          isAnimatingCoins ? "money-received-pulse" : ""
         }`}
       >
         {/* Subtle decorative glow */}
@@ -404,21 +404,19 @@ export function SpendsDashboard({
         {/* Daily Expense Cards */}
         {!loading && spendsCount > 0 && (
           <div className="flex flex-col gap-2.5">
-            {spends.map((spend, index) => {
-              const floatDelay = `${((index % 5) * 0.35).toFixed(1)}s`;
+            {spends.map((spend) => {
               return (
                 <div
                   key={spend.id}
-                  className="spend-card-premium spend-card-floating flex items-center justify-between p-3.5 sm:p-4 rounded-2xl transition-all group"
-                  style={{ animationDelay: floatDelay }}
+                  className="spend-card-premium flex items-center justify-between p-3.5 sm:p-4 rounded-2xl group"
                 >
                   {/* Left: Cartoon wallet icon and spend details */}
                   <div className="flex items-center gap-3 min-w-0 pr-2">
-                    <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/95 dark:bg-slate-800/95 border border-indigo-100/80 dark:border-indigo-900/60 shadow-xs p-1.5 transition-all duration-200 group-hover:scale-105 group-hover:shadow-sm">
+                    <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/95 dark:bg-slate-800/95 border border-indigo-100/80 dark:border-indigo-900/60 shadow-xs p-1.5 transition-transform duration-160 ease-out group-hover:scale-105 group-hover:shadow-sm">
                       <img
                         src="/spends-icon.png"
                         alt=""
-                        className="h-full w-full object-contain animate-gentle-float"
+                        className="h-full w-full object-contain"
                         aria-hidden="true"
                       />
                     </div>

@@ -181,7 +181,7 @@ export function BillFormModal({
       role="presentation"
     >
       <div
-        className="w-full max-w-md rounded-3xl glass-panel bg-white/95 border border-white/90 p-4 sm:p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-scale-in"
+        className="w-full max-w-md rounded-3xl glass-panel bg-white/95 border border-white/90 p-4 sm:p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-sheet-slide-up sm:animate-scale-in"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-labelledby="modal-title"

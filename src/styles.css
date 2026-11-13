@@ -280,7 +280,8 @@
   }
 
   .neu-press:active {
-    transform: scale(0.985);
+    transform: scale(0.97);
+    transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   /* Smart Home inspired Glassmorphic & Neumorphic Design Foundation */
@@ -335,7 +336,12 @@
     letter-spacing: -0.01em;
     color: #64748b;
     border: 1px solid transparent;
-    transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      color 180ms ease,
+      background 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -362,7 +368,8 @@
   }
 
   .nav-pill-btn:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
+    transition: transform 90ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .dark .nav-pill-btn {
@@ -437,7 +444,8 @@
   .btn-primary:active,
   .btn-success:active,
   .btn-secondary:active {
-    transform: scale(0.985);
+    transform: scale(0.97);
+    transition: transform 90ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .btn-success {
@@ -462,7 +470,8 @@
   }
 
   .btn:active:not(:disabled) {
-    transform: scale(0.985);
+    transform: scale(0.97);
+    transition: transform 90ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .input-field {
@@ -576,7 +585,10 @@
     box-shadow:
       0 10px 25px -4px rgba(99, 102, 241, 0.38),
       0 4px 10px -2px rgba(99, 102, 241, 0.2);
-    transition: all 200ms ease;
+    transition:
+      transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 180ms ease,
+      filter 180ms ease;
   }
 
   .auth-btn-gradient:hover:not(:disabled) {
@@ -588,7 +600,8 @@
   }
 
   .auth-btn-gradient:active:not(:disabled) {
-    transform: scale(0.985);
+    transform: scale(0.97);
+    transition: transform 90ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .auth-btn-gradient:disabled {
@@ -674,7 +687,10 @@
     box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
     cursor: not-allowed;
     opacity: 0.75;
-    transition: all 150ms ease;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
   }
 
   .auth-illustration-container {
@@ -758,12 +774,10 @@
       0 4px 20px -4px rgba(15, 39, 66, 0.05),
       0 1px 3px 0 rgba(15, 39, 66, 0.03);
     transition:
-      transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 200ms ease,
-      background-color 200ms ease,
-      opacity 200ms ease;
-    will-change: transform, box-shadow;
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 180ms ease,
+      background-color 180ms ease;
     contain: layout style;
   }
 
@@ -775,33 +789,29 @@
       0 1px 3px 0 rgba(0, 0, 0, 0.2);
   }
 
-  /* Gentle idle floating for active bills */
-  .bill-card-premium.bill-card-floating {
-    animation: bill-card-float 4.8s ease-in-out infinite;
-  }
+  /* Gated hover for fine pointers to avoid sticky touch states on mobile */
+  @media (hover: hover) and (pointer: fine) {
+    .bill-card-premium:hover,
+    .bill-card-premium:focus-visible {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 30px -8px rgba(15, 39, 66, 0.09),
+        0 4px 12px -2px rgba(99, 102, 241, 0.08);
+    }
 
-  /* Pause floating on hover/focus and apply elevated lift */
-  .bill-card-premium:hover,
-  .bill-card-premium:focus-visible {
-    animation-play-state: paused;
-    transform: translateY(-3px) scale(1.006);
-    box-shadow:
-      0 14px 32px -8px rgba(15, 39, 66, 0.09),
-      0 4px 12px -2px rgba(99, 102, 241, 0.08);
-  }
-
-  .dark .bill-card-premium:hover,
-  .dark .bill-card-premium:focus-visible {
-    box-shadow:
-      0 14px 32px -8px rgba(0, 0, 0, 0.55),
-      0 4px 14px -2px rgba(129, 140, 248, 0.16);
+    .dark .bill-card-premium:hover,
+    .dark .bill-card-premium:focus-visible {
+      box-shadow:
+        0 14px 30px -8px rgba(0, 0, 0, 0.55),
+        0 4px 14px -2px rgba(129, 140, 248, 0.16);
+    }
   }
 
   /* Tactile press feedback */
   .bill-card-premium:active {
-    transform: scale(0.985);
+    transform: scale(0.975);
     box-shadow:
-      0 2px 8px -2px rgba(15, 39, 66, 0.06),
+      0 2px 6px -2px rgba(15, 39, 66, 0.06),
       0 1px 2px 0 rgba(15, 39, 66, 0.04);
     transition-duration: 90ms;
   }
@@ -944,10 +954,11 @@
       0 4px 18px -4px rgba(79, 70, 229, 0.06),
       0 1px 3px 0 rgba(15, 39, 66, 0.04);
     transition:
-      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 220ms ease,
-      background-color 220ms ease;
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 180ms ease,
+      background-color 180ms ease;
+    contain: layout style;
   }
 
   .dark .spend-card-premium {
@@ -958,19 +969,19 @@
       0 1px 3px 0 rgba(0, 0, 0, 0.2);
   }
 
-  /* Gentle idle floating for spend cards */
-  .spend-card-premium.spend-card-floating {
-    animation: spend-card-float 4.6s ease-in-out infinite;
+  @media (hover: hover) and (pointer: fine) {
+    .spend-card-premium:hover,
+    .spend-card-premium:focus-within {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 26px -6px rgba(79, 70, 229, 0.1),
+        0 4px 12px -2px rgba(99, 102, 241, 0.08);
+    }
   }
 
-  /* Pause floating on hover/focus and apply elevated lift */
-  .spend-card-premium:hover,
-  .spend-card-premium:focus-within {
-    animation-play-state: paused;
-    transform: translateY(-2.5px) scale(1.005);
-    box-shadow:
-      0 12px 28px -6px rgba(79, 70, 229, 0.1),
-      0 4px 12px -2px rgba(99, 102, 241, 0.08);
+  .spend-card-premium:active {
+    transform: scale(0.975);
+    transition-duration: 90ms;
   }
 
   .dark .spend-card-premium:hover,
@@ -1104,11 +1115,22 @@
 @keyframes bb-scale-in {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes bb-sheet-slide-up {
+  from {
+    opacity: 0.85;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -1156,7 +1178,11 @@
 }
 
 @utility animate-scale-in {
-  animation: bb-scale-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: bb-scale-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@utility animate-sheet-slide-up {
+  animation: bb-sheet-slide-up 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 @utility animate-pulse-soft {
@@ -1232,16 +1258,6 @@
  * 3. PREMIUM 3D FLOATING TOTAL MONTHLY SPENDS SUMMARY CARD             *
  * ==================================================================== */
 
-@keyframes spends-summary-float {
-  0%,
-  100% {
-    transform: translateY(0) perspective(900px) rotateX(0deg);
-  }
-  50% {
-    transform: translateY(-3.5px) perspective(900px) rotateX(0.4deg);
-  }
-}
-
 .spends-summary-card-premium {
   position: relative;
   background: linear-gradient(
@@ -1260,10 +1276,10 @@
     inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1.5px 2px 0 rgba(147, 197, 253, 0.2);
   transition:
-    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 320ms ease;
-  will-change: transform;
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 200ms ease;
+  contain: layout style;
 }
 
 .dark .spends-summary-card-premium {
@@ -1308,10 +1324,6 @@
     rgba(168, 85, 247, 0.45) 100%
   );
   opacity: 0.75;
-}
-
-.spends-summary-card-premium.spends-summary-card-floating {
-  animation: spends-summary-float 5.2s ease-in-out infinite;
 }
 
 .spends-summary-card-premium:hover {

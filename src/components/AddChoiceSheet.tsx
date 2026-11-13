@@ -27,7 +27,7 @@ export function AddChoiceSheet({
       role="presentation"
     >
       <div
-        className="w-full max-w-sm rounded-3xl glass-panel bg-white/95 border border-white/90 p-5 shadow-2xl relative animate-scale-in"
+        className="w-full max-w-sm rounded-3xl glass-panel bg-white/95 border border-white/90 p-5 shadow-2xl relative animate-sheet-slide-up sm:animate-scale-in"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-labelledby="choice-sheet-title"
@@ -63,13 +63,13 @@ export function AddChoiceSheet({
               onClose();
               onSelectAddBill();
             }}
-            className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/80 bg-white hover:bg-blue-50/50 hover:border-blue-200 transition-all text-left group cursor-pointer shadow-xs active:scale-[0.99]"
+            className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/80 bg-white hover:bg-blue-50/50 hover:border-blue-200 transition-colors duration-160 text-left group cursor-pointer shadow-xs active:scale-[0.97] transition-transform duration-120"
           >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 p-1.5 group-hover:bg-blue-600/10 transition-colors overflow-hidden">
               <BillBuddyLogo
                 size={36}
                 alt="Add Bill"
-                className="h-full w-full object-contain group-hover:scale-110 transition-transform"
+                className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-140 ease-out"
               />
             </div>
             <div className="flex-1 min-w-0">
@@ -89,13 +89,13 @@ export function AddChoiceSheet({
               onClose();
               onSelectAddSpend();
             }}
-            className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/80 bg-white hover:bg-indigo-50/50 hover:border-indigo-200 transition-all text-left group cursor-pointer shadow-xs active:scale-[0.99]"
+            className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200/80 bg-white hover:bg-indigo-50/50 hover:border-indigo-200 transition-colors duration-160 text-left group cursor-pointer shadow-xs active:scale-[0.97] transition-transform duration-120"
           >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 p-1.5 group-hover:bg-indigo-600/10 transition-colors overflow-hidden">
               <img
                 src="/spends-icon.png"
                 alt="Add Spend"
-                className="h-full w-full object-contain group-hover:scale-110 transition-transform"
+                className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-140 ease-out"
               />
             </div>
             <div className="flex-1 min-w-0">

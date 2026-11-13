@@ -65,7 +65,7 @@ export function BottomNav({
           <button
             type="button"
             onClick={handleCenterClick}
-            className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white font-bold shadow-[0_10px_25px_-4px_rgba(79,70,229,0.5),0_4px_10px_-2px_rgba(37,99,235,0.35)] border border-white/30 transition-all duration-200 active:scale-95 hover:scale-105 hover:shadow-[0_14px_30px_-4px_rgba(79,70,229,0.6)] cursor-pointer"
+            className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white font-bold shadow-[0_10px_25px_-4px_rgba(79,70,229,0.5),0_4px_10px_-2px_rgba(37,99,235,0.35)] border border-white/30 transition-transform duration-140 active:scale-95 sm:hover:scale-105 cursor-pointer"
             aria-label="What would you like to add?"
             title="Add Bill or Spend"
           >
@@ -74,7 +74,7 @@ export function BottomNav({
               className="absolute inset-x-2 top-0.5 h-3 rounded-full bg-gradient-to-b from-white/35 to-transparent pointer-events-none"
               aria-hidden="true"
             />
-            <Plus className="w-6 h-6 stroke-[2.8] transition-transform duration-200 group-hover:rotate-90 group-active:scale-90" />
+            <Plus className="w-6 h-6 stroke-[2.8] transition-transform duration-160 sm:group-hover:rotate-90 group-active:rotate-45" />
           </button>
         </div>
 

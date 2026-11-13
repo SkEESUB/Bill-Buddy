@@ -113,14 +113,11 @@ export function BillCard({
   const statusDetails = getStatusDetails(occurrence.dueDate, today, settled);
 
   const statusClass = `status-${statusDetails.statusType}`;
-  const floatClass = !settled ? "bill-card-floating" : "";
-  const floatDelay = `${((index % 5) * 0.4).toFixed(1)}s`;
 
   return (
     <article
       onClick={() => onSelect?.(occurrence)}
-      className={`group bill-card-premium ${statusClass} ${floatClass} flex items-center justify-between gap-3.5 p-3.5 sm:p-4 cursor-pointer`}
-      style={{ animationDelay: floatDelay }}
+      className={`group bill-card-premium ${statusClass} flex items-center justify-between gap-3.5 p-3.5 sm:p-4 cursor-pointer`}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -135,7 +132,7 @@ export function BillCard({
       <div className="flex items-center gap-3 min-w-0">
         <span
           aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm border border-slate-200/60 overflow-hidden p-1 transition-all duration-200 group-hover:scale-108 group-hover:shadow-md"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm border border-slate-200/60 overflow-hidden p-1 transition-transform duration-160 ease-out group-hover:scale-105 group-hover:shadow-md"
         >
           <BillBuddyLogo size={28} className="h-full w-full object-contain" />
         </span>
@@ -190,7 +187,7 @@ export function BillCard({
           </p>
         </div>
 
-        <div className="flex items-center text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-indigo-400 transition-all duration-200 group-hover:translate-x-0.5 pl-1">
+        <div className="flex items-center text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-indigo-400 transition-colors duration-140 group-hover:translate-x-0.5 transition-transform duration-140 ease-out pl-1">
           <ChevronRight className="h-4 w-4 stroke-[2.2]" />
         </div>
       </div>
