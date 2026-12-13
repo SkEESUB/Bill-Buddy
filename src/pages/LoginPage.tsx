@@ -777,6 +777,20 @@ export function LoginPage() {
 
   const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
+  const isNetworkError = (err: unknown) => {
+    const msg = (err instanceof Error ? err.message : String(err ?? "")).toLowerCase();
+    return (
+      msg.includes("failed to fetch") ||
+      msg.includes("networkerror") ||
+      msg.includes("load failed") ||
+      msg.includes("fetch failed") ||
+      msg.includes("network request failed")
+    );
+  };
+
+  const NETWORK_ERROR_MESSAGE =
+    "Unable to reach the authentication service. Please check your internet connection, disable any ad-blocker or VPN, or try switching networks.";
+
   const sendOTP = async (e?: React.FormEvent) => {
     e?.preventDefault();
     setError("");
@@ -784,6 +798,11 @@ export function LoginPage() {
 
     if (!email) return setError("Please enter your email address");
     if (!isValidEmail(email)) return setError("Please enter a valid email address");
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      return setError(
+        "You appear to be offline. Please check your internet connection and try again.",
+      );
+    }
 
     setLoading(true);
     const target = email.trim().toLowerCase();
@@ -802,11 +821,15 @@ export function LoginPage() {
     } catch (err) {
       console.error("[LoginPage] Send OTP failed:", err);
       const message = err instanceof Error ? err.message : "";
-      setError(
-        message.toLowerCase().includes("rate")
-          ? "Too many requests. Please wait a minute and try again."
-          : message || "Failed to send verification code. Please try again.",
-      );
+      if (isNetworkError(err)) {
+        setError(NETWORK_ERROR_MESSAGE);
+      } else {
+        setError(
+          message.toLowerCase().includes("rate")
+            ? "Too many requests. Please wait a minute and try again."
+            : message || "Failed to send verification code. Please try again.",
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -819,6 +842,11 @@ export function LoginPage() {
 
     if (code.length !== 6) return setError("Please enter all 6 digits");
     if (!/^\d{6}$/.test(code)) return setError("Code must contain only numbers");
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      return setError(
+        "You appear to be offline. Please check your internet connection and try again.",
+      );
+    }
 
     setLoading(true);
 
@@ -835,6 +863,10 @@ export function LoginPage() {
       setTimeout(() => navigate({ to: "/", replace: true }), 600);
     } catch (err) {
       console.error("[LoginPage] Verify OTP failed:", err);
+      if (isNetworkError(err)) {
+        setError(NETWORK_ERROR_MESSAGE);
+        return;
+      }
       const message = (err instanceof Error ? err.message : "").toLowerCase();
       setError(
         message.includes("expired")

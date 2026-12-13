@@ -69,4 +69,11 @@ describe("Phase 1: Auth Screen Rebuild", () => {
     expect(loginSrc).toContain("handleInputFocus");
     expect(loginSrc).toContain("scrollIntoView");
   });
+
+  it("maps raw browser network/fetch failures to user-friendly error messages", () => {
+    expect(loginSrc).toContain("isNetworkError");
+    expect(loginSrc).toContain("failed to fetch");
+    expect(loginSrc).toContain("Unable to reach the authentication service");
+    expect(loginSrc).toContain("navigator.onLine");
+  });
 });
